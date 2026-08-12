@@ -461,10 +461,10 @@
             <div class="kpi-card yellow">
                 <div class="kpi-header">
                     <span class="kpi-title">Total Revenue</span>
-                    <div class="kpi-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
                 </div>
-                <div class="kpi-value" id="kpiSales">$1.20M</div>
-                <div class="kpi-subtext"><i class="fa-solid fa-check"></i> $1,201,681.49 Total</div>
+                <div class="kpi-value" id="kpiSales">1.20M</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-check"></i> 1,201,681.49 Total</div>
             </div>
 
             <div class="kpi-card green">
@@ -472,7 +472,7 @@
                     <span class="kpi-title">Average Sale per Item</span>
                     <div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
                 </div>
-                <div class="kpi-value" id="kpiAvgSales">$140.99</div>
+                <div class="kpi-value" id="kpiAvgSales">140.99</div>
                 <div class="kpi-subtext"><i class="fa-solid fa-check"></i> Overall Average</div>
             </div>
 
@@ -566,19 +566,19 @@
             <div class="insight-card">
                 <div class="insight-icon"><i class="fa-solid fa-apple-whole"></i></div>
                 <h4>Fat Content Demand</h4>
-                <p>Low Fat products generate <strong>64.60% ($776.3K)</strong> of total revenue across 5,517 items compared to Regular products ($425.4K).</p>
+                <p>Low Fat products generate <strong>64.60% (776.3K)</strong> of total revenue across 5,517 items compared to Regular products (425.4K).</p>
             </div>
 
             <div class="insight-card">
                 <div class="insight-icon"><i class="fa-solid fa-shop"></i></div>
                 <h4>Retail Outlet Efficiency</h4>
-                <p>Supermarket Type1 stores lead channel performance, contributing <strong>65.54% ($787.5K)</strong> of revenue. Medium stores lead by outlet size ($507.9K).</p>
+                <p>Supermarket Type1 stores lead channel performance, contributing <strong>65.54% (787.5K)</strong> of revenue. Medium stores lead by outlet size (507.9K).</p>
             </div>
 
             <div class="insight-card">
                 <div class="insight-icon"><i class="fa-solid fa-location-dot"></i></div>
                 <h4>Geographic Distribution</h4>
-                <p>Tier 3 cities account for the highest revenue contribution at <strong>$472.1K (39.29%)</strong>, followed by Tier 2 ($393.2K) and Tier 1 ($336.4K).</p>
+                <p>Tier 3 cities account for the highest revenue contribution at <strong>472.1K (39.29%)</strong>, followed by Tier 2 (393.2K) and Tier 1 (336.4K).</p>
             </div>
         </div>
 
@@ -637,7 +637,7 @@ avg_sales = df['Sales'].mean()
 total_items = df['Sales'].count()
 avg_rating = df['Rating'].mean()
 
-print(f"Total Sales: ${total_sales:,.2f}")
+print(f"Total Sales: {total_sales:,.2f}")
 print(f"Total Items: {total_items:,}")</code></pre>
             </div>
         </div>
@@ -698,7 +698,7 @@ print(f"Total Items: {total_items:,}")</code></pre>
                 data: {
                     labels: rawData.categories.labels,
                     datasets: [{
-                        label: 'Sales ($)',
+                        label: 'Sales',
                         data: rawData.categories.sales,
                         backgroundColor: '#F7C425',
                         borderRadius: 6
@@ -742,7 +742,7 @@ print(f"Total Items: {total_items:,}")</code></pre>
                 data: {
                     labels: rawData.outletType.labels,
                     datasets: [{
-                        label: 'Revenue ($)',
+                        label: 'Revenue',
                         data: rawData.outletType.sales,
                         backgroundColor: '#3B82F6',
                         borderRadius: 8
@@ -762,7 +762,7 @@ print(f"Total Items: {total_items:,}")</code></pre>
                 data: {
                     labels: rawData.location.labels,
                     datasets: [{
-                        label: 'Revenue ($)',
+                        label: 'Revenue',
                         data: rawData.location.sales,
                         backgroundColor: ['#8B5CF6', '#EC4899', '#3B82F6'],
                         borderRadius: 8
@@ -801,7 +801,7 @@ print(f"Total Items: {total_items:,}")</code></pre>
                 data: {
                     labels: rawData.yearTrend.labels,
                     datasets: [{
-                        label: 'Sales ($)',
+                        label: 'Sales',
                         data: rawData.yearTrend.sales,
                         borderColor: '#10B981',
                         backgroundColor: 'rgba(16, 185, 129, 0.15)',
