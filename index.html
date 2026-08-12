@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Grocery Sales - BI & Data Analytics Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0B0E14;
+            --bg-card: #151921;
+            --bg-card-hover: #1E232F;
+            --accent-yellow: #F7C425;
+            --accent-green: #0C831F;
+            --accent-blue: #3B82F6;
+            --accent-purple: #8B5CF6;
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --border-color: #2D3342;
+            --glass-bg: rgba(21, 25, 33, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-title {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Header Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            background: var(--accent-yellow);
+            color: #000;
+            font-weight: 800;
+            font-size: 1.4rem;
+            padding: 8px 14px;
+            border-radius: 12px;
+            letter-spacing: -0.5px;
+            box-shadow: 0 4px 15px rgba(247, 196, 37, 0.3);
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #FFF;
+        }
+
+        .brand-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-badge {
+            background: rgba(12, 131, 31, 0.2);
+            color: #34D399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        /* Filter Toolbar */
+        .filter-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-select {
+            background: #0F1218;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-select:hover, .filter-select:focus {
+            border-color: var(--accent-yellow);
+        }
+
+        .reset-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            color: #FFF;
+            border-color: #FFF;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            border-color: rgba(247, 196, 37, 0.4);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-yellow);
+        }
+
+        .kpi-card.green::before { background: var(--accent-green); }
+        .kpi-card.blue::before { background: var(--accent-blue); }
+        .kpi-card.purple::before { background: var(--accent-purple); }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .kpi-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent-yellow);
+            font-size: 1.2rem;
+        }
+
+        .kpi-value {
+            font-size: 2.1rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: #FFF;
+            margin-bottom: 6px;
+        }
+
+        .kpi-subtext {
+            font-size: 0.8rem;
+            color: #34D399;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            margin-bottom: 35px;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .col-12 { grid-column: span 12; }
+        .col-8  { grid-column: span 8; }
+        .col-6  { grid-column: span 6; }
+        .col-4  { grid-column: span 4; }
+
+        @media (max-width: 1024px) {
+            .col-8, .col-6, .col-4 { grid-column: span 12; }
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-title i {
+            color: var(--accent-yellow);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        /* Insights & Recommendations Grid */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .insight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .insight-icon {
+            font-size: 1.6rem;
+            color: var(--accent-yellow);
+            margin-bottom: 12px;
+        }
+
+        .insight-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #FFF;
+        }
+
+        .insight-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Tabs Section */
+        .tabs-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-yellow);
+            color: #000;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        pre {
+            background: #0B0E14;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            color: #E5E7EB;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-logo">blinkit</div>
+            <div>
+                <div class="brand-title">Grocery Sales BI & Analytics Case Study</div>
+                <div class="brand-subtitle">8,523 Transactions • SQL • Python • Power BI • Interactive Web View</div>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <div class="btn-badge"><i class="fa-solid fa-circle-check"></i> Live Portfolio Project</div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+
+        <!-- Global Filter Toolbar -->
+        <div class="filter-section">
+            <div class="filter-group">
+                <span class="filter-title"><i class="fa-solid fa-filter"></i> Filters:</span>
+                
+                <select id="fatFilter" class="filter-select">
+                    <option value="All">Fat Content: All</option>
+                    <option value="Low Fat">Low Fat</option>
+                    <option value="Regular">Regular</option>
+                </select>
+
+                <select id="sizeFilter" class="filter-select">
+                    <option value="All">Store Size: All</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Small">Small</option>
+                    <option value="High">High</option>
+                </select>
+
+                <select id="tierFilter" class="filter-select">
+                    <option value="All">Location: All Tiers</option>
+                    <option value="Tier 1">Tier 1</option>
+                    <option value="Tier 2">Tier 2</option>
+                    <option value="Tier 3">Tier 3</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" onclick="resetFilters()"><i class="fa-solid fa-arrows-rotate"></i> Reset Filters</button>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card yellow">
+                <div class="kpi-header">
+                    <span class="kpi-title">Total Revenue</span>
+                    <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiSales">$1.20M</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-arrow-trend-up"></i> $1,201,681.49 Exact</div>
+            </div>
+
+            <div class="kpi-card green">
+                <div class="kpi-header">
+                    <span class="kpi-title">Average Order Sale</span>
+                    <div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiAvgSales">$140.99</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-check"></i> Consistent across tiers</div>
+            </div>
+
+            <div class="kpi-card blue">
+                <div class="kpi-header">
+                    <span class="kpi-title">Total Items Sold</span>
+                    <div class="kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiItems">8,523</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-database"></i> 10 Store Outlets</div>
+            </div>
+
+            <div class="kpi-card purple">
+                <div class="kpi-header">
+                    <span class="kpi-title">Avg Customer Rating</span>
+                    <div class="kpi-icon"><i class="fa-solid fa-star"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiRating">3.97 ★</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-face-smile"></i> High Customer Satisfaction</div>
+            </div>
+        </div>
+
+        <!-- Interactive Charts Grid -->
+        <div class="charts-grid">
+            
+            <!-- Category Revenue Breakdown -->
+            <div class="chart-card col-8">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fa-solid fa-chart-bar"></i> Total Revenue by Product Category</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Fat Content Distribution -->
+            <div class="chart-card col-4">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fa-solid fa-chart-pie"></i> Sales Share by Fat Content</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fatChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Outlet Type Performance -->
+            <div class="chart-card col-6">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fa-solid fa-store"></i> Revenue Share by Retail Outlet Format</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="outletTypeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Location Tier Distribution -->
+            <div class="chart-card col-6">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fa-solid fa-city"></i> Geographic Revenue Distribution (City Tiers)</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="locationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Store Footprint & Size -->
+            <div class="chart-card col-4">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fa-solid fa-vector-square"></i> Sales by Outlet Size</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="outletSizeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Establishment Year Vintage Trend -->
+            <div class="chart-card col-8">
+                <div class="chart-header">
+                    <div class="chart-title"><i class="fa-solid fa-timeline"></i> Revenue Trend by Store Establishment Year</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="yearChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Business Recommendations & Executive Insights -->
+        <h3 class="brand-title" style="margin-bottom: 20px; font-size: 1.4rem;"><i class="fa-solid fa-lightbulb" style="color: var(--accent-yellow);"></i> Key Strategic Recommendations</h3>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon"><i class="fa-solid fa-carrot"></i></div>
+                <h4>1. Expand Low Fat & Healthy Inventory</h4>
+                <p>Low Fat products drive <strong>64.60% ($776.3K)</strong> of total revenue across 5,517 items. Prioritize dark-store stocking for Low Fat Fruits, Vegetables, and Snack Foods.</p>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-icon"><i class="fa-solid fa-shop"></i></div>
+                <h4>2. Scale Supermarket Type1 & Medium Stores</h4>
+                <p>Supermarket Type1 stores account for <strong>65.54% ($787.5K)</strong> of total company revenue. Medium-sized outlets yield the highest footprint efficiency ($507.9K).</p>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <h4>3. Capitalize on Tier 3 Growth</h4>
+                <p>Tier 3 cities lead geographic revenue at <strong>$472.1K (39.29%)</strong>, outperforming Tier 1 & 2 cities. Expand quick-commerce supply chain logistics in Tier 3 hubs.</p>
+            </div>
+        </div>
+
+        <!-- SQL & Python Code Showcase -->
+        <div class="tabs-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('sqlTab')"><i class="fa-solid fa-database"></i> SQL Business Queries</button>
+                <button class="tab-btn" onclick="switchTab('pythonTab')"><i class="fa-brands fa-python"></i> Python EDA Snippets</button>
+            </div>
+
+            <div id="sqlTab" class="tab-content active">
+                <pre><code>-- QUERY: Store-Level Revenue Ranking & Performance Summary (Using CTE & Window Functions)
+WITH Outlet_Summary AS (
+    SELECT 
+        Outlet_Identifier,
+        Outlet_Type,
+        Outlet_Location_Type,
+        Outlet_Size,
+        COUNT(*)                                      AS Total_Items,
+        SUM(Sales)                                    AS Raw_Total_Sales,
+        AVG(Sales)                                    AS Raw_Avg_Sales,
+        AVG(Rating)                                   AS Raw_Avg_Rating
+    FROM BLINKIT
+    GROUP BY Outlet_Identifier, Outlet_Type, Outlet_Location_Type, Outlet_Size
+)
+SELECT 
+    Outlet_Identifier,
+    Outlet_Type,
+    Outlet_Location_Type,
+    Outlet_Size,
+    Total_Items,
+    CAST(Raw_Total_Sales AS DECIMAL(10,2))        AS Total_Sales,
+    CAST(Raw_Avg_Sales AS DECIMAL(10,2))          AS Avg_Sales,
+    CAST(Raw_Avg_Rating AS DECIMAL(4,2))          AS Avg_Rating,
+    DENSE_RANK() OVER (ORDER BY Raw_Total_Sales DESC) AS Revenue_Rank
+FROM Outlet_Summary
+ORDER BY Revenue_Rank ASC;</code></pre>
+            </div>
+
+            <div id="pythonTab" class="tab-content">
+                <pre><code># Executive KPI Calculation & Fat Content Categorization in Python (Pandas)
+import pandas as pd
+
+df = pd.read_excel('BlinkIT Grocery Data.xlsx', sheet_name='BlinkIT Grocery Data')
+
+# Standardize Fat Content
+df['Item_Fat_Content'] = df['Item_Fat_Content'].replace({
+    'LF': 'Low Fat',
+    'low fat': 'Low Fat',
+    'reg': 'Regular'
+})
+
+# Calculate KPIs
+total_sales = df['Sales'].sum()
+avg_sales = df['Sales'].mean()
+no_of_items = df['Sales'].count()
+avg_rating = df['Rating'].mean()
+
+print(f"Total Sales : ${total_sales:,.2f}")
+print(f"Total Items : {no_of_items:,}")</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Blinkit Grocery Sales Analytics Case Study • Live Portfolio Project • Built with Excel, MySQL, Python & Power BI</p>
+    </footer>
+
+    <!-- Interactive Dashboard Script -->
+    <script>
+        // Data Store
+        const rawData = {
+            totalSales: 1201681.49,
+            avgSales: 140.99,
+            totalItems: 8523,
+            avgRating: 3.97,
+            categories: {
+                labels: ['Fruits & Veg', 'Snack Foods', 'Household', 'Frozen Foods', 'Dairy', 'Canned', 'Baking Goods', 'Health & Hygiene', 'Meat', 'Soft Drinks', 'Breads', 'Hard Drinks', 'Others', 'Starchy Foods', 'Breakfast', 'Seafood'],
+                sales: [178124.08, 175433.92, 135976.53, 118558.88, 101276.46, 90706.73, 81894.74, 68025.84, 59449.86, 58514.17, 35379.12, 29334.68, 22451.89, 21880.03, 15596.70, 9077.87]
+            },
+            fatContent: {
+                labels: ['Low Fat', 'Regular'],
+                sales: [776319.69, 425361.80]
+            },
+            outletType: {
+                labels: ['Supermarket Type1', 'Grocery Store', 'Supermarket Type2', 'Supermarket Type3'],
+                sales: [787549.89, 151939.15, 131477.78, 130714.67]
+            },
+            location: {
+                labels: ['Tier 3', 'Tier 2', 'Tier 1'],
+                sales: [472133.03, 393150.65, 336397.81]
+            },
+            outletSize: {
+                labels: ['Medium', 'Small', 'High'],
+                sales: [507895.74, 444794.17, 248991.59]
+            },
+            yearTrend: {
+                labels: ['2011', '2012', '2014', '2015', '2016', '2017', '2018', '2020', '2022'],
+                sales: [78131.57, 130476.86, 131809.02, 130942.78, 132113.37, 133103.91, 204522.26, 129103.96, 131477.78]
+            }
+        };
+
+        // Initialize Charts
+        let categoryChart, fatChart, outletTypeChart, locationChart, outletSizeChart, yearChart;
+
+        function initCharts() {
+            // Chart Defaults
+            Chart.defaults.color = '#9CA3AF';
+            Chart.defaults.font.family = 'Inter';
+
+            // Category Bar Chart
+            const ctxCat = document.getElementById('categoryChart').getContext('2d');
+            categoryChart = new Chart(ctxCat, {
+                type: 'bar',
+                data: {
+                    labels: rawData.categories.labels,
+                    datasets: [{
+                        label: 'Sales ($)',
+                        data: rawData.categories.sales,
+                        backgroundColor: '#F7C425',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Fat Content Donut Chart
+            const ctxFat = document.getElementById('fatChart').getContext('2d');
+            fatChart = new Chart(ctxFat, {
+                type: 'doughnut',
+                data: {
+                    labels: rawData.fatContent.labels,
+                    datasets: [{
+                        data: rawData.fatContent.sales,
+                        backgroundColor: ['#0C831F', '#F7C425'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // Outlet Type Chart
+            const ctxOutlet = document.getElementById('outletTypeChart').getContext('2d');
+            outletTypeChart = new Chart(ctxOutlet, {
+                type: 'bar',
+                data: {
+                    labels: rawData.outletType.labels,
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: rawData.outletType.sales,
+                        backgroundColor: '#3B82F6',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Location Tier Chart
+            const ctxLoc = document.getElementById('locationChart').getContext('2d');
+            locationChart = new Chart(ctxLoc, {
+                type: 'bar',
+                data: {
+                    labels: rawData.location.labels,
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: rawData.location.sales,
+                        backgroundColor: ['#8B5CF6', '#EC4899', '#3B82F6'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Outlet Size Donut
+            const ctxSize = document.getElementById('outletSizeChart').getContext('2d');
+            outletSizeChart = new Chart(ctxSize, {
+                type: 'pie',
+                data: {
+                    labels: rawData.outletSize.labels,
+                    datasets: [{
+                        data: rawData.outletSize.sales,
+                        backgroundColor: ['#F59E0B', '#10B981', '#6366F1'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // Year Line Chart
+            const ctxYear = document.getElementById('yearChart').getContext('2d');
+            yearChart = new Chart(ctxYear, {
+                type: 'line',
+                data: {
+                    labels: rawData.yearTrend.labels,
+                    datasets: [{
+                        label: 'Sales ($)',
+                        data: rawData.yearTrend.sales,
+                        borderColor: '#10B981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#F7C425',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            document.getElementById('fatFilter').value = 'All';
+            document.getElementById('sizeFilter').value = 'All';
+            document.getElementById('tierFilter').value = 'All';
+        }
+
+        window.onload = function() {
+            initCharts();
+        };
+    </script>
+</body>
+</html>
