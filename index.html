@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blinkit Grocery Sales - BI & Data Analytics Dashboard</title>
+    <title>Blinkit Grocery Sales - Data Analytics Dashboard</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -415,12 +415,12 @@
         <div class="brand">
             <div class="brand-logo">blinkit</div>
             <div>
-                <div class="brand-title">Grocery Sales BI & Analytics Case Study</div>
-                <div class="brand-subtitle">8,523 Transactions • SQL • Python • Power BI • Interactive Web View</div>
+                <div class="brand-title">Grocery Sales Data Analytics</div>
+                <div class="brand-subtitle">8,523 Records • Excel • SQL • Python • Power BI</div>
             </div>
         </div>
         <div class="nav-actions">
-            <div class="btn-badge"><i class="fa-solid fa-circle-check"></i> Live Portfolio Project</div>
+            <div class="btn-badge"><i class="fa-solid fa-user"></i> G Sushma</div>
         </div>
     </nav>
 
@@ -461,19 +461,19 @@
             <div class="kpi-card yellow">
                 <div class="kpi-header">
                     <span class="kpi-title">Total Revenue</span>
-                    <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="kpi-icon"><i class="fa-solid fa-dollar-sign"></i></div>
                 </div>
                 <div class="kpi-value" id="kpiSales">$1.20M</div>
-                <div class="kpi-subtext"><i class="fa-solid fa-arrow-trend-up"></i> $1,201,681.49 Exact</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-check"></i> $1,201,681.49 Total</div>
             </div>
 
             <div class="kpi-card green">
                 <div class="kpi-header">
-                    <span class="kpi-title">Average Order Sale</span>
+                    <span class="kpi-title">Average Sale per Item</span>
                     <div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
                 </div>
                 <div class="kpi-value" id="kpiAvgSales">$140.99</div>
-                <div class="kpi-subtext"><i class="fa-solid fa-check"></i> Consistent across tiers</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-check"></i> Overall Average</div>
             </div>
 
             <div class="kpi-card blue">
@@ -482,7 +482,7 @@
                     <div class="kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
                 </div>
                 <div class="kpi-value" id="kpiItems">8,523</div>
-                <div class="kpi-subtext"><i class="fa-solid fa-database"></i> 10 Store Outlets</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-store"></i> 10 Outlets</div>
             </div>
 
             <div class="kpi-card purple">
@@ -491,7 +491,7 @@
                     <div class="kpi-icon"><i class="fa-solid fa-star"></i></div>
                 </div>
                 <div class="kpi-value" id="kpiRating">3.97 ★</div>
-                <div class="kpi-subtext"><i class="fa-solid fa-face-smile"></i> High Customer Satisfaction</div>
+                <div class="kpi-subtext"><i class="fa-solid fa-thumbs-up"></i> Customer Rating</div>
             </div>
         </div>
 
@@ -560,37 +560,37 @@
 
         </div>
 
-        <!-- Business Recommendations & Executive Insights -->
-        <h3 class="brand-title" style="margin-bottom: 20px; font-size: 1.4rem;"><i class="fa-solid fa-lightbulb" style="color: var(--accent-yellow);"></i> Key Strategic Recommendations</h3>
+        <!-- Key Summary Insights -->
+        <h3 class="brand-title" style="margin-bottom: 20px; font-size: 1.4rem;"><i class="fa-solid fa-circle-info" style="color: var(--accent-yellow);"></i> Key Analysis Summary</h3>
         <div class="insights-grid">
             <div class="insight-card">
-                <div class="insight-icon"><i class="fa-solid fa-carrot"></i></div>
-                <h4>1. Expand Low Fat & Healthy Inventory</h4>
-                <p>Low Fat products drive <strong>64.60% ($776.3K)</strong> of total revenue across 5,517 items. Prioritize dark-store stocking for Low Fat Fruits, Vegetables, and Snack Foods.</p>
+                <div class="insight-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                <h4>Fat Content Demand</h4>
+                <p>Low Fat products generate <strong>64.60% ($776.3K)</strong> of total revenue across 5,517 items compared to Regular products ($425.4K).</p>
             </div>
 
             <div class="insight-card">
                 <div class="insight-icon"><i class="fa-solid fa-shop"></i></div>
-                <h4>2. Scale Supermarket Type1 & Medium Stores</h4>
-                <p>Supermarket Type1 stores account for <strong>65.54% ($787.5K)</strong> of total company revenue. Medium-sized outlets yield the highest footprint efficiency ($507.9K).</p>
+                <h4>Retail Outlet Efficiency</h4>
+                <p>Supermarket Type1 stores lead channel performance, contributing <strong>65.54% ($787.5K)</strong> of revenue. Medium stores lead by outlet size ($507.9K).</p>
             </div>
 
             <div class="insight-card">
                 <div class="insight-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <h4>3. Capitalize on Tier 3 Growth</h4>
-                <p>Tier 3 cities lead geographic revenue at <strong>$472.1K (39.29%)</strong>, outperforming Tier 1 & 2 cities. Expand quick-commerce supply chain logistics in Tier 3 hubs.</p>
+                <h4>Geographic Distribution</h4>
+                <p>Tier 3 cities account for the highest revenue contribution at <strong>$472.1K (39.29%)</strong>, followed by Tier 2 ($393.2K) and Tier 1 ($336.4K).</p>
             </div>
         </div>
 
         <!-- SQL & Python Code Showcase -->
         <div class="tabs-container">
             <div class="tab-buttons">
-                <button class="tab-btn active" onclick="switchTab('sqlTab')"><i class="fa-solid fa-database"></i> SQL Business Queries</button>
-                <button class="tab-btn" onclick="switchTab('pythonTab')"><i class="fa-brands fa-python"></i> Python EDA Snippets</button>
+                <button class="tab-btn active" onclick="switchTab('sqlTab')"><i class="fa-solid fa-database"></i> SQL Query Sample</button>
+                <button class="tab-btn" onclick="switchTab('pythonTab')"><i class="fa-brands fa-python"></i> Python EDA Sample</button>
             </div>
 
             <div id="sqlTab" class="tab-content active">
-                <pre><code>-- QUERY: Store-Level Revenue Ranking & Performance Summary (Using CTE & Window Functions)
+                <pre><code>-- Store-Level Revenue Ranking using CTE and Window Functions
 WITH Outlet_Summary AS (
     SELECT 
         Outlet_Identifier,
@@ -619,26 +619,26 @@ ORDER BY Revenue_Rank ASC;</code></pre>
             </div>
 
             <div id="pythonTab" class="tab-content">
-                <pre><code># Executive KPI Calculation & Fat Content Categorization in Python (Pandas)
+                <pre><code># Data Cleaning and KPI Calculations in Python (Pandas)
 import pandas as pd
 
 df = pd.read_excel('BlinkIT Grocery Data.xlsx', sheet_name='BlinkIT Grocery Data')
 
-# Standardize Fat Content
+# Standardize Item_Fat_Content
 df['Item_Fat_Content'] = df['Item_Fat_Content'].replace({
     'LF': 'Low Fat',
     'low fat': 'Low Fat',
     'reg': 'Regular'
 })
 
-# Calculate KPIs
+# KPI Aggregations
 total_sales = df['Sales'].sum()
 avg_sales = df['Sales'].mean()
-no_of_items = df['Sales'].count()
+total_items = df['Sales'].count()
 avg_rating = df['Rating'].mean()
 
-print(f"Total Sales : ${total_sales:,.2f}")
-print(f"Total Items : {no_of_items:,}")</code></pre>
+print(f"Total Sales: ${total_sales:,.2f}")
+print(f"Total Items: {total_items:,}")</code></pre>
             </div>
         </div>
 
@@ -646,7 +646,7 @@ print(f"Total Items : {no_of_items:,}")</code></pre>
 
     <!-- Footer -->
     <footer class="footer">
-        <p>Blinkit Grocery Sales Analytics Case Study • Live Portfolio Project • Built with Excel, MySQL, Python & Power BI</p>
+        <p>Blinkit Grocery Sales Data Analysis • Author: G Sushma • Built with Excel, MySQL, Python & Power BI</p>
     </footer>
 
     <!-- Interactive Dashboard Script -->
